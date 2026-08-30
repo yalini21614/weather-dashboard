@@ -1,0 +1,393 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Shapes */
+
+.background-shape {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.15;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.shape-1 {
+    width: 350px;
+    height: 350px;
+    background: #ffffff;
+    top: -100px;
+    left: -100px;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: #60a5fa;
+    bottom: -100px;
+    right: -80px;
+}
+
+/* Main Container */
+
+.container {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    background: #eff6ff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.header h1 {
+    font-size: 25px;
+    color: #172033;
+}
+
+.header p {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* Search */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.search-box button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Loading */
+
+.loading {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #2563eb;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.spinner {
+    width: 22px;
+    height: 22px;
+    border: 3px solid #dbeafe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error */
+
+.error-message {
+    display: none;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Welcome */
+
+.welcome-message {
+    text-align: center;
+    padding: 35px 20px 15px;
+    color: #64748b;
+}
+
+.welcome-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.welcome-message h3 {
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Weather Card */
+
+.weather-card {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.weather-main {
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.weather-icon {
+    font-size: 70px;
+    margin-bottom: 10px;
+}
+
+.weather-main h2 {
+    color: #1e293b;
+    font-size: 25px;
+}
+
+.date {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.temperature {
+    margin: 15px 0 5px;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.temperature span {
+    font-size: 64px;
+}
+
+.temperature sup {
+    font-size: 25px;
+}
+
+.description {
+    color: #475569;
+    text-transform: capitalize;
+    font-size: 16px;
+}
+
+/* Details */
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.detail-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.detail-icon {
+    font-size: 27px;
+}
+
+.detail-card p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.detail-card strong {
+    color: #1e293b;
+    font-size: 16px;
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+
+footer {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 500px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .search-box button span {
+        display: none;
+    }
+
+    .search-box button {
+        padding: 0 17px;
+    }
+
+    .temperature span {
+        font-size: 55px;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
+/* Current Location Button */
+
+.location-btn {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #2563eb;
+    background: transparent;
+    color: #2563eb;
+    border-radius: 14px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 5px;
+}
+
+.location-btn:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* More Details */
+
+.details-title {
+    margin: 25px 0 12px;
+    color: #334155;
+    font-size: 18px;
+}
+
+.more-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.more-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.more-icon {
+    font-size: 24px;
+}
+
+.more-card p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.more-card strong {
+    color: #1e293b;
+    font-size: 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 500px) {
+    .more-details {
+        grid-template-columns: 1fr;
+    }
+}

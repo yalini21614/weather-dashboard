@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-shape shape-1"></div>
+    <div class="background-shape shape-2"></div>
+
+    <main class="container">
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🌤️</div>
+
+            <div>
+                <h1>Weather Dashboard</h1>
+                <p>Real-time weather information</p>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name..."
+                autocomplete="off"
+            >
+
+            <button id="searchBtn">
+                Search 🔍
+            </button>
+        </div>
+
+        <!-- Current Location -->
+        <button id="locationBtn" class="location-btn">
+            📍 Use My Current Location
+        </button>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <span>Fetching weather data...</span>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="error-message"></div>
+
+        <!-- Weather Card -->
+        <section class="weather-card" id="weatherCard">
+
+            <div class="weather-main">
+
+                <div class="weather-icon" id="weatherIcon">🌤️</div>
+
+                <h2 id="cityName">City Name</h2>
+
+                <p class="date" id="currentDate"></p>
+
+                <div class="temperature">
+                    <span id="temperature">--</span>
+                    <sup>°C</sup>
+                </div>
+
+                <p class="description" id="description">
+                    Weather Description
+                </p>
+
+            </div>
+
+            <!-- Basic Weather Details -->
+            <div class="details">
+
+                <div class="detail-card">
+                    <div class="detail-icon">💧</div>
+                    <div>
+                        <p>Humidity</p>
+                        <strong id="humidity">--%</strong>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div>
+                        <p>Wind Speed</p>
+                        <strong id="wind">-- m/s</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- More Details -->
+            <h3 class="details-title">More Details</h3>
+
+            <div class="more-details">
+
+                <div class="more-card">
+                    <span class="more-icon">🌡️</span>
+                    <div>
+                        <p>Feels Like</p>
+                        <strong id="feelsLike">--°C</strong>
+                    </div>
+                </div>
+
+                <div class="more-card">
+                    <span class="more-icon">👁️</span>
+                    <div>
+                        <p>Visibility</p>
+                        <strong id="visibility">-- km</strong>
+                    </div>
+                </div>
+
+                <div class="more-card">
+                    <span class="more-icon">🌅</span>
+                    <div>
+                        <p>Sunrise</p>
+                        <strong id="sunrise">--:--</strong>
+                    </div>
+                </div>
+
+                <div class="more-card">
+                    <span class="more-icon">🌇</span>
+                    <div>
+                        <p>Sunset</p>
+                        <strong id="sunset">--:--</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message" id="welcomeMessage">
+            <div class="welcome-icon">🌎</div>
+            <h3>Search for a City</h3>
+            <p>
+                Enter a city name or use your current location to get
+                real-time weather information.
+            </p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Weather Dashboard • Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <!-- IMPORTANT: config.js must load BEFORE script.js -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
